@@ -40,6 +40,7 @@ export default {
 	"https://app.amplitude.com/analytics/snyk/*",
 	"https://snyk.highspot.com/*",
 	"https://claude.ai/*",
+	"https://*.claude.ai/*",
 	"https://auth.openai.com/*",
 	"https://github.com/enterprises/snyk/*",
 	"https://snykhome.snyk.io/*",
@@ -51,6 +52,9 @@ export default {
  	"https://snyk.enterprise.slack.com/*",
 	"https://app.espresa.com/*",
 	"https://snyk.slack.com/*",
+	"https://*.cursor.com/*",
+	"https://cursor.com/*",
+	"https://*.workos.com/*",
       ],
       browser: {
         name: "Google Chrome",

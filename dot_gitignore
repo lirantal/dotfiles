@@ -25,3 +25,7 @@ node_modules
 
 # APM dependencies
 apm_modules/
+
+**/.claude/settings.local.json
+
+**/.claude/.cc-writes/

@@ -18,14 +18,6 @@ if command -v fnm >/dev/null 2>&1; then
   fnm use --silent-if-unchanged 26.5.0
 fi
 
-chezmoi apply
+chezmoi --source "$SOURCE_DIR" apply
 
-cat <<'MESSAGE'
-
-Dotfiles applied.
-
-Optional follow-up:
-  npm install --global npq-hero
-
-That installs the npm wrapper used by the zsh npm alias.
-MESSAGE
+printf '\nDotfiles applied. Complete the first-run steps in %s/apps.md.\n' "$SOURCE_DIR"

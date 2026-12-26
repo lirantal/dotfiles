@@ -16,9 +16,9 @@ export default {
   */
   handlers: [
     {
-      // Open all bsky.app urls in Firefox
+      // Open all bsky.app urls in Vivaldi
       match: "bsky.app/*",
-      browser: "Vivladi",
+      browser: "Vivaldi",
     },
     {
       // Open google.com and *.google.com urls in Google Chrome

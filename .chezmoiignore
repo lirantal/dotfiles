@@ -1,6 +1,9 @@
 README.md
+AGENTS.md
+apps.md
 Brewfile
 scripts/**
+.config/git/signing.local
 
 # Codex credentials and user/session data.
 .codex/auth.json

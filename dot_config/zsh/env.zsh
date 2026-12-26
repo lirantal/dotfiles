@@ -38,11 +38,6 @@ gv=38;2;148;226;213:gt=38;2;203;166;247:gi=38;2;108;112;134:gc=38;2;243;139;168:
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f "$HOME/tools/google-cloud-sdk/path.zsh.inc" ]; then
-  . "$HOME/tools/google-cloud-sdk/path.zsh.inc"
-fi
-
 # path for pyenv
 PATH="$(pyenv root)/shims:$PATH"
 # path for Java

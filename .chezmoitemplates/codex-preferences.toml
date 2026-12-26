@@ -53,9 +53,6 @@ git-branch-prefix = "work/"
 hotkey-window-projectless-default-enabled = false
 notifications-turn-mode = "always"
 
-[desktop.open-in-target-preferences]
-global = "vscode"
-
 [desktop.appearanceLightChromeTheme]
 accent = "#339cff"
 contrast = 45

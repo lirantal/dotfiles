@@ -1,14 +1,14 @@
 # dotfiles
 
-Personal terminal setup managed by [chezmoi](https://www.chezmoi.io/).
+Personal macOS setup managed by [chezmoi](https://www.chezmoi.io/) and [Homebrew Bundle](https://docs.brew.sh/Brew-Bundle-and-Brewfile).
 
 ## Scope
 
 This repo currently manages:
 
 - zsh loader and modular config under `~/.config/zsh`
-- Git config and global ignore rules
-- GPG agent config for commit signing
+- Git config, SSH commit signing preferences, public allowed signers, and global ignore rules
+- GPG agent preferences
 - Husky user init for Git hooks that need the `fnm` Node toolchain
 - npm config
 - Starship prompt under `~/.config/starship.toml` and `~/.config/starship/`
@@ -16,7 +16,8 @@ This repo currently manages:
 - Finicky browser routing config
 - gh-cp aliases
 - APM manifests (`~/.apm/apm.yml`, `config.json`, and `apm.lock.yaml`)
-- Homebrew package list for the terminal stack
+- [Brewfile](Brewfile) for the apps and tools installed by the bootstrap
+- [apps.md](apps.md) for manual installs and first-run setup
 - portable Codex preferences, enabled plugins, custom skills, and custom pets
 
 It intentionally does not track local/private files such as:
@@ -159,69 +160,61 @@ state.
 
 ## New Mac Bootstrap
 
-Install Homebrew first:
+Install the macOS Command Line Tools if prompted:
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+xcode-select --install
 ```
 
-Install chezmoi:
+Install [Homebrew](https://brew.sh/) and follow its shell setup instructions.
+On Apple Silicon, make Homebrew available in the current terminal:
+
+```sh
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+Install chezmoi, initialize this repository, and run the bootstrap:
 
 ```sh
 brew install chezmoi
-```
-
-Initialize this repo:
-
-```sh
 chezmoi init https://github.com/lirantal/dotfiles.git
+"$(chezmoi source-path)/scripts/bootstrap-macos.sh"
 ```
 
-Install missing packages and apply the dotfiles:
-
-```sh
-~/.local/share/chezmoi/scripts/bootstrap-macos.sh
-```
-
-The bootstrap installs Node.js 26.5.0 with `fnm` and makes it the default. The
-tracked Husky init loads that `fnm` Node before Git hooks run, so Homebrew
-`pnpm` does not fall back to an incompatible Homebrew Node runtime.
-
-For signed commits, import your private GPG key separately and add the exported
-public key to GitHub. Do not commit GPG secret keys to this repo.
-
-Optional npm wrapper used by the zsh `npm` alias:
-
-```sh
-npm install --global npq-hero
-```
+The bootstrap installs the packages in `Brewfile`, makes Node.js 26.5.0 the
+`fnm` default, and applies the dotfiles. The tracked Husky init loads the
+`fnm` runtime for Git hooks. Complete the first-run steps in [apps.md](apps.md).
 
 ## Daily Use
 
-Edit a live dotfile, then re-add it to chezmoi:
+In zsh, use fzf with Ctrl-T to insert a file or directory and Alt-C to jump to
+a directory. Use Ctrl-R for Atuin history search. Homebrew installs both
+tools and zsh loads their integrations automatically.
 
-```sh
-chezmoi re-add
-```
+Run `y` from zsh to browse with Yazi. When you quit, the shell stays in
+the directory you reached in Yazi. Run `yazi` directly to browse without
+changing the shell's working directory.
 
-Preview what chezmoi would change:
-
-```sh
-chezmoi diff
-```
-
-Apply source changes to the live home directory:
-
-```sh
-chezmoi apply
-```
-
-Commit and push from the chezmoi source directory:
+Review changes to the desired dotfiles from the chezmoi source directory:
 
 ```sh
 chezmoi cd
-git status
-git add .
-git commit -m "Update dotfiles"
-git push
+git status --short
+chezmoi status
 ```
+
+For a reviewed, portable live file, sync only that target back to the repo:
+
+```sh
+chezmoi re-add ~/.config/ghostty/config
+git diff -- dot_config/ghostty/config
+```
+
+When editing the source directly, preview and apply only the intended targets:
+
+```sh
+chezmoi diff ~/.config/ghostty/config
+chezmoi apply ~/.config/ghostty/config
+```
+
+For repo conventions and the review process, see [AGENTS.md](AGENTS.md).

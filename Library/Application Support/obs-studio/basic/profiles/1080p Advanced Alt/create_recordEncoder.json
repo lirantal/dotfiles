@@ -1,0 +1,7 @@
+{
+  "rate_control": "CRF",
+  "quality": 80,
+  "profile": "main",
+  "keyint_sec": 0,
+  "bframes": false
+}

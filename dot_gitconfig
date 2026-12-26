@@ -5,12 +5,12 @@
 	name = Liran Tal
 	username = lirantal
 	email = liran.tal@gmail.com
-	signingkey = /Users/lirantal/.ssh/id_ed25519.pub
+	signingkey = ~/.ssh/id_ed25519.pub
 [color]
 	ui = true
 [core]
 	editor = vim
-	excludesfile = /Users/lirantal/.gitignore
+	excludesfile = ~/.gitignore
 	ignorecase = false
 	filemode = true
 [pull]
@@ -43,4 +43,6 @@
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [gpg "ssh"]
-	allowedSignersFile = /Users/lirantal/.config/git/allowed_signers
+	allowedSignersFile = ~/.config/git/allowed_signers
+[include]
+	path = ~/.config/git/signing.local

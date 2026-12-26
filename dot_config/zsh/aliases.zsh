@@ -1,9 +1,5 @@
-alias npm=npq-hero
 alias wtf3000="lsof -i tcp:3000"
 
-# fzf key bindings loaded from ~/.fzf.zsh:
-#   Ctrl-T: fuzzy-find files/directories and insert the selection into the command line.
-#   Alt-C: fuzzy-find directories and cd into the selected directory.
 # eza reads file names from stdin when it gets no path and stdin is not a TTY
 # (scripts, pipes, agent shells), which makes a bare `ls` print nothing or hang.
 # These wrappers add "." when no path is given.

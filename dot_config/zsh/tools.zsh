@@ -8,8 +8,10 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#f5c2e7,bold"
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-# fzf setup:
-[ -f "$HOME/.fzf.zsh" ] && source "$HOME/.fzf.zsh"
+# Load the installed fzf's file and directory bindings. Atuin handles history.
+if (( $+commands[fzf] )); then
+  FZF_CTRL_R_COMMAND='' source <(fzf --zsh)
+fi
 
 eval "$(fnm env --use-on-cd --shell zsh)"
 

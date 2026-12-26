@@ -185,6 +185,35 @@ The bootstrap installs the packages in `Brewfile`, makes Node.js 26.5.0 the
 `fnm` default, and applies the dotfiles. The tracked Husky init loads the
 `fnm` runtime for Git hooks. Complete the first-run steps in [apps.md](apps.md).
 
+### Prompt to paste into Codex
+
+```text
+Set up this replacement Apple Silicon Mac from https://github.com/lirantal/dotfiles.
+I’ll transfer my data separately. Use the repo’s approved Brewfile and managed
+configs. Keep the GitHub repo read-only during this setup.
+
+1. Read AGENTS.md, the New Mac Bootstrap section in README.md, and apps.md.
+   Check for the macOS Command Line Tools and Homebrew. Set up any missing
+   prerequisites using the guide. I’ll handle admin and system prompts.
+2. Install chezmoi with Homebrew. On a fresh machine run
+   chezmoi init https://github.com/lirantal/dotfiles.git. If a source checkout
+   already exists, confirm its remote and review local changes before applying.
+   Then run "$(chezmoi source-path)/scripts/bootstrap-macos.sh".
+3. Run the Verify the new Mac checklist in apps.md and report any drift:
+   brew bundle check --no-upgrade --file "$(chezmoi source-path)/Brewfile"
+   chezmoi status
+   chezmoi verify
+   Check the shell tools and app launches you can test. I’ll handle first-run
+   sign-ins and macOS permissions.
+4. Follow the Git SSH signing section in apps.md for a new device-specific
+   key. Recheck GitHub’s hybrid signature support and help me verify a
+   signed test commit once the key is available. Leave signing passphrases,
+   biometric prompts, and account authentication to me.
+
+Finish with what you installed, what you verified, and what still needs
+my input or my data transfer.
+```
+
 ## Daily Use
 
 In zsh, use fzf with Ctrl-T to insert a file or directory and Alt-C to jump to
